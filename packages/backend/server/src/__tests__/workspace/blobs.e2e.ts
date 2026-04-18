@@ -83,7 +83,10 @@ test('should list blobs', async t => {
   const ret = await listBlobs(app, workspace.id);
   t.is(ret.length, 2, 'failed to list blobs');
   // list blob result is not ordered
-  t.deepEqual(ret.map(x => x.key).sort(), [hash1, hash2].sort());
+  t.deepEqual(
+    ret.map(x => x.key).sort((a, b) => a.localeCompare(b)),
+    [hash1, hash2].sort((a, b) => a.localeCompare(b))
+  );
 });
 
 test('should create pending blob upload with graphql fallback', async t => {

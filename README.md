@@ -1,3 +1,38 @@
+# Fork Changes
+
+- add a global shortcut (on macOS: Cmd+Shift+E) to export all workspaces as `.affine` files into a settings configured directory and then git commit and push in it
+
+# How to install locally on macOS
+
+See `docs/building-desktop-client-app.md`.
+
+```bash
+yarn install
+
+# Build native modules (use system strip on macOS)
+yarn affine @affine/native build
+yarn affine @affine/server-native build
+
+# Build the core
+BUILD_TYPE=canary yarn affine @affine/electron build
+BUILD_TYPE=canary yarn affine @affine/electron generate-assets
+
+# Reconfig yarn for electron build
+yarn config set nmMode classic
+yarn config set nmHoistingLimits workspaces
+
+# Clean node_modules and reinstall
+find . -name 'node_modules' -type d -prune -exec rm -rf '{}' +
+yarn install
+
+# Edit forge.config.mjs to comment out osxSign and osxNotarize (skip signing)
+
+# Then build
+BUILD_TYPE=canary SKIP_WEB_BUILD=1 HOIST_NODE_MODULES=1 yarn affine @affine/electron make
+```
+
+# Original README
+
 <div align="center">
 
 <h1 style="border-bottom: none">

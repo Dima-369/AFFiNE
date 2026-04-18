@@ -1,10 +1,10 @@
 import { app, Menu } from 'electron';
 
 import { isMacOS } from '../../shared/utils';
+import { exportAllWorkspacesHandlers } from '../export-all-workspaces';
 import { logger, revealLogFile } from '../logger';
 import { uiSubjects } from '../ui/subject';
 import { checkForUpdates } from '../updater';
-import { exportAllWorkspacesHandlers } from '../export-all-workspaces';
 import {
   addTab,
   initAndShowMainWindow,

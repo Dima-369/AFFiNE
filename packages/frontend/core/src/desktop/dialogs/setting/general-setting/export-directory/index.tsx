@@ -1,12 +1,12 @@
-import { useAsyncCallback } from '@affine/core/components/hooks/affine-async-hooks';
 import { Button, notify } from '@affine/component';
 import {
   SettingHeader,
   SettingRow,
   SettingWrapper,
 } from '@affine/component/setting-components';
-import { useI18n } from '@affine/i18n';
+import { useAsyncCallback } from '@affine/core/components/hooks/affine-async-hooks';
 import { apis } from '@affine/electron-api';
+import { useI18n } from '@affine/i18n';
 import { useEffect, useState } from 'react';
 
 export const ExportDirectorySetting = () => {
@@ -15,11 +15,14 @@ export const ExportDirectorySetting = () => {
 
   useEffect(() => {
     if (BUILD_CONFIG.isElectron && apis) {
-      apis.exportAllWorkspaces.getExportDirectory().then(dir => {
-        if (dir) {
-          setExportDir(dir);
-        }
-      });
+      apis.exportAllWorkspaces
+        .getExportDirectory()
+        .then(dir => {
+          if (dir) {
+            setExportDir(dir);
+          }
+        })
+        .catch(console.error);
     }
   }, []);
 

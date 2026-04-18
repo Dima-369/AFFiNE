@@ -26,7 +26,7 @@ export abstract class HistoricalDocStorage<
     super(opts);
 
     this.on('snapshot', snapshot => {
-      this.createHistory(snapshot.docId, snapshot).catch(noop);
+      void this.createHistory(snapshot.docId, snapshot).catch(noop);
     });
   }
 

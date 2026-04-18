@@ -1,10 +1,11 @@
 import { exec } from 'node:child_process';
-import fs from 'fs-extra';
 import path from 'node:path';
 
-import { persistentConfig } from '../config-storage/persist';
+import fs from 'fs-extra';
+
 import { getDocStoragePool } from '../../helper/nbstore/handlers';
 import { getWorkspacesBasePath } from '../../helper/workspace/meta';
+import { persistentConfig } from '../config-storage/persist';
 import type { NamespaceHandlers } from '../type';
 
 async function runGitCommand(
