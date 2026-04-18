@@ -76,6 +76,7 @@
   },
   "dependencies": {
     "async-call-rpc": "^6.4.2",
+    "better-sqlite3": "^11.8.1",
     "electron-updater": "^6.8.3",
     "link-preview-js": "^4.0.0",
     "set-cookie-parser": "^2.7.1",
