@@ -3,6 +3,8 @@ import { z } from 'zod';
 export const appConfigSchema = z.object({
   /** whether to show onboarding first */
   onBoarding: z.boolean().optional().default(true),
+  /** directory for exporting all workspaces */
+  exportDirectory: z.string().optional().default(''),
 });
 
 export type AppConfigSchema = z.infer<typeof appConfigSchema>;

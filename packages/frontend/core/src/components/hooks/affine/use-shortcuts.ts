@@ -45,7 +45,8 @@ type KeyboardShortcutsI18NKeys =
   | 'moveUp'
   | 'moveDown'
   | 'divider'
-  | 'copy-private-link';
+  | 'copy-private-link'
+  | 'exportAllWorkspaces';
 
 // TODO(550): remove this hook after 'useI18n' support scoped i18n
 const useKeyboardShortcutsI18N = () => {
@@ -87,10 +88,12 @@ export const useWinGeneralKeyboardShortcuts = (): ShortcutMap => {
       [t('goBack')]: ['Ctrl', '['],
       [t('goForward')]: ['Ctrl', ']'],
       [t('copy-private-link')]: ['Ctrl', 'Shift', 'C'],
+      [t('exportAllWorkspaces')]: ['Ctrl', 'Shift', 'E'],
     }),
     [t]
   );
 };
+
 export const useMacGeneralKeyboardShortcuts = (): ShortcutMap => {
   const t = useKeyboardShortcutsI18N();
   return useMemo(
@@ -104,6 +107,7 @@ export const useMacGeneralKeyboardShortcuts = (): ShortcutMap => {
       [t('goBack')]: ['⌘', '['],
       [t('goForward')]: ['⌘', ']'],
       [t('copy-private-link')]: ['⌘', '⇧', 'C'],
+      [t('exportAllWorkspaces')]: ['⌘', '⇧', 'E'],
     }),
     [t]
   );
