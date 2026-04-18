@@ -1,4 +1,3 @@
-import { noop } from 'lodash-es';
 import {
   applyUpdate,
   Doc,
@@ -26,7 +25,7 @@ export abstract class HistoricalDocStorage<
     super(opts);
 
     this.on('snapshot', snapshot => {
-      void this.createHistory(snapshot.docId, snapshot).catch(noop);
+      this.createHistory(snapshot.docId, snapshot).catch(() => {});
     });
   }
 
