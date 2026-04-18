@@ -4,6 +4,7 @@ import { isMacOS } from '../../shared/utils';
 import { logger, revealLogFile } from '../logger';
 import { uiSubjects } from '../ui/subject';
 import { checkForUpdates } from '../updater';
+import { exportAllWorkspacesHandlers } from '../export-all-workspaces';
 import {
   addTab,
   initAndShowMainWindow,
@@ -68,6 +69,32 @@ export function createApplicationMenu() {
             await initAndShowMainWindow();
             // fixme: if the window is just created, the new page action will not be triggered
             applicationMenuSubjects.newPageAction$.next('default');
+          },
+        },
+        { type: 'separator' },
+        {
+          id: 'affine:export-all-workspaces',
+          label: 'Export All Workspaces & Push',
+          accelerator: isMac ? 'Cmd+Shift+E' : 'Ctrl+Shift+E',
+          acceleratorWorksWhenHidden: true,
+          click: async () => {
+            await initAndShowMainWindow();
+            applicationMenuSubjects.notification$.next({
+              type: 'info',
+              message: 'Exporting and pushing workspaces...',
+            });
+            const result = await exportAllWorkspacesHandlers.exportAndPush();
+            if (result?.error) {
+              applicationMenuSubjects.notification$.next({
+                type: 'error',
+                message: result.message,
+              });
+            } else {
+              applicationMenuSubjects.notification$.next({
+                type: 'success',
+                message: result?.message || 'Exported and pushed successfully',
+              });
+            }
           },
         },
       ],

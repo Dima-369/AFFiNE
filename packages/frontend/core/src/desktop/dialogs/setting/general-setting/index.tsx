@@ -21,6 +21,7 @@ import type { SettingSidebarItem, SettingState } from '../types';
 import { AboutAffine } from './about';
 import { AppearanceSettings } from './appearance';
 import { BackupSettingPanel } from './backup';
+import { ExportDirectorySetting } from './export-directory';
 import { BillingSettings } from './billing';
 import { EditorSettings } from './editor';
 import { ExperimentalFeatures } from './experimental-features';
@@ -132,6 +133,12 @@ export const useGeneralSettingList = (): GeneralSettingList => {
         icon: <FolderIcon />,
         testId: 'backup-panel-trigger',
       });
+      settings.push({
+        key: 'export-directory',
+        title: t['com.affine.settings.exportDirectory'](),
+        icon: <FolderIcon />,
+        testId: 'export-directory-panel-trigger',
+      });
     }
 
     settings.push(
@@ -188,6 +195,8 @@ export const GeneralSetting = ({
       return <ExperimentalFeatures />;
     case 'backup':
       return <BackupSettingPanel />;
+    case 'export-directory':
+      return <ExportDirectorySetting />;
     default:
       return null;
   }

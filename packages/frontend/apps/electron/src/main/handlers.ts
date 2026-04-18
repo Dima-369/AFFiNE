@@ -4,6 +4,7 @@ import { ipcMain } from 'electron';
 import { AFFINE_API_CHANNEL_NAME } from '../shared/type';
 import { clipboardHandlers } from './clipboard';
 import { configStorageHandlers } from './config-storage';
+import { exportAllWorkspacesHandlers } from './export-all-workspaces';
 import { findInPageHandlers } from './find-in-page';
 import { getLogFilePath, logger, revealLogFile } from './logger';
 import { recordingHandlers } from './recording';
@@ -42,6 +43,7 @@ export const allHandlers = {
   recording: recordingHandlers,
   popup: popupHandlers,
   i18n: i18nHandlers,
+  exportAllWorkspaces: exportAllWorkspacesHandlers,
 };
 
 export const registerHandlers = () => {
